@@ -2,6 +2,7 @@
 
 #include "engines/ChessEngine.h"
 #include "engines/v1_RandomMoves.h"
+#include "engines/v2_BasicVersion.h"
 
 #include <emscripten/bind.h>
 
@@ -28,7 +29,7 @@ public:
     bool is_checkmate();
     ll count_moves(int depth);
     Board(string fen_str);
-private:
+    
     Piece board[64];
     int move_color = 0;
     vector<bool> can_white_castle_kingside = {false};

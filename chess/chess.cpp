@@ -7,7 +7,19 @@ void Board::test() {
 void Board::make_best_engine_move() {
     auto lm = get_legal_moves();
     if (lm.size() == 0) return;
-    push_move(engine->get_best_engine_move(this));
+
+    auto start_time = std::chrono::duration_cast<std::chrono::milliseconds>(
+        std::chrono::system_clock::now().time_since_epoch()
+    ).count();
+
+    Move best_engine_move = engine->get_best_engine_move(this);
+
+    auto finish_time = std::chrono::duration_cast<std::chrono::milliseconds>(
+        std::chrono::system_clock::now().time_since_epoch()
+    ).count();
+
+    cout << "Computer played: " << best_engine_move.start_square << " to " << best_engine_move.finish_square << " in " << finish_time - start_time << " ms" << std::endl; 
+    push_move(best_engine_move);
 }
 
 char Board::get_piece_char_at(int x, int y) {
@@ -259,8 +271,6 @@ void Board::pop_move() {
 bool Board::try_push_move(string move_str) {
     Move move;
 
-    cout << move_str << std::endl;
-
     if (move_str == "O-O") {
         move = {
             .start_square = 0,
@@ -331,6 +341,8 @@ bool Board::try_push_move(string move_str) {
         }
     }
     if (cnt == 0) return false;
+
+    cout << "Human played: " << move_str << std::endl;
 
     push_move(move);
     return true;
@@ -726,7 +738,7 @@ ll Board::count_moves(int depth=0) {
 
 Board::Board(string fen_str) {
     set_position_from_fen(fen_str);
-    engine = new v1_RandomMoves();
+    engine = new v2_BasicVersion();
 }
 
 
